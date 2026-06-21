@@ -1,0 +1,30 @@
+# Compiled class files
+*.class
+
+# Gradle build output
+.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

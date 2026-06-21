@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example.simpleposes'
+version = '1.0.0'
+description = 'SimplePoses'
+
+// Use the JDK that's already running Gradle — no toolchain provisioning needed.
+// MC 26.1.2 requires Java 25+. You have Temurin 25.0.3 — this is correct.
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    // Paper API for Minecraft 26.1.2 — latest stable build (build 72)
+    // New versioning format: <mc-version>.build.<build>-<channel>
+    compileOnly 'io.papermc.paper:paper-api:26.1.2.build.72-stable'
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties(props)
+    filteringCharset 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand(props)
+    }
+}
+
+jar {
+    archiveFileName = "${project.name}-${version}.jar"
+}

@@ -1,0 +1,25 @@
+name: SimplePoses
+version: '${version}'
+main: com.example.simpleposes.SimplePoses
+api-version: '26.1'
+description: Lets players sit (ArmorStand mount) or crawl (fake Barrier block) anywhere.
+authors:
+  - YourName
+
+commands:
+  sit:
+    description: Sit down at your current location.
+    usage: /<command>
+    permission: simpleposes.sit
+  crawl:
+    description: Toggle crawling at your current location.
+    usage: /<command>
+    permission: simpleposes.crawl
+
+permissions:
+  simpleposes.sit:
+    description: Allows the player to use /sit.
+    default: true
+  simpleposes.crawl:
+    description: Allows the player to use /crawl.
+    default: true
